@@ -1,0 +1,301 @@
+.leaderboard-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.leaderboard-header h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.leaderboard-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+}
+
+.leaderboard-table {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.leaderboard-table:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  padding: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 65px; /* Touch-friendly */
+  align-items: center;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.table-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(102, 126, 234, 0.05), transparent);
+  transition: left 0.3s ease;
+}
+
+.table-row:hover::before {
+  left: 100%;
+}
+
+.table-row:hover {
+  background: rgba(248, 249, 255, 0.8);
+  transform: translateX(5px);
+}
+
+.table-row.top-three {
+  background: linear-gradient(135deg, rgba(255, 243, 205, 0.9) 0%, rgba(255, 234, 167, 0.9) 100%);
+  border-left: 4px solid #ffc107;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.rank {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.username {
+  text-align: left;
+  font-weight: 500;
+  color: #333;
+  padding-left: 0.5rem;
+}
+
+.score {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.loading, .error-message, .no-data {
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.loading {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.error-message {
+  color: #721c24;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+}
+
+.no-data h2 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.no-data p {
+  color: #666;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .leaderboard-container {
+    padding: 1.5rem;
+  }
+  
+  .leaderboard-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .table-header,
+  .table-row {
+    grid-template-columns: 70px 1fr 90px;
+    padding: 0.8rem;
+  }
+  
+  .rank, .score {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .leaderboard-container {
+    padding: 1rem;
+  }
+  
+  .leaderboard-header {
+    margin-bottom: 2rem;
+  }
+  
+  .leaderboard-header h1 {
+    font-size: 2rem;
+  }
+  
+  .leaderboard-header p {
+    font-size: 1rem;
+  }
+  
+  .table-header,
+  .table-row {
+    grid-template-columns: 60px 1fr 80px;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    min-height: 50px;
+  }
+  
+  .username {
+    text-align: center;
+    padding-left: 0;
+  }
+  
+  .rank, .score {
+    font-size: 0.9rem;
+  }
+  
+  .loading, .error-message, .no-data {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Small mobile styles */
+@media (max-width: 480px) {
+  .leaderboard-container {
+    padding: 0.8rem;
+  }
+  
+  .leaderboard-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .leaderboard-header p {
+    font-size: 0.95rem;
+  }
+  
+  .table-header,
+  .table-row {
+    grid-template-columns: 50px 1fr 70px;
+    padding: 0.6rem;
+    font-size: 0.85rem;
+    min-height: 45px;
+  }
+  
+  .rank, .score {
+    font-size: 0.85rem;
+  }
+  
+  .username {
+    font-size: 0.85rem;
+  }
+  
+  .loading, .error-message, .no-data {
+    padding: 1.5rem 1rem;
+  }
+  
+  .loading {
+    font-size: 1rem;
+  }
+  
+  .no-data h2 {
+    font-size: 1.5rem;
+  }
+  
+  .no-data p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .leaderboard-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .leaderboard-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .table-header,
+  .table-row {
+    grid-template-columns: 55px 1fr 75px;
+    padding: 0.5rem;
+    min-height: 40px;
+  }
+  
+  .rank, .score {
+    font-size: 0.8rem;
+  }
+  
+  .username {
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 45px 1fr 60px;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .rank, .score {
+    font-size: 0.8rem;
+  }
+  
+  .username {
+    font-size: 0.8rem;
+  }
+} 
